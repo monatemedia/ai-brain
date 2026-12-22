@@ -1,0 +1,2 @@
+# Keep line endings as LF on every computer (no CRLF warnings).
+* text=auto eol=lf
