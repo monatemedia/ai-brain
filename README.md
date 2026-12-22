@@ -147,6 +147,7 @@ Talk to your AI as usual. These phrases start the jobs that come with every vaul
 
 | Say | What happens |
 | --- | --- |
+| "Update my vault" | The vault is brought up to date now. You rarely need it: the AI does this by itself when something worth keeping happens. |
 | "Start my day" | Today's note is made, yesterday's unfinished tasks are carried forward, and anything urgent is shown. |
 | "I'm done for the day" | Today's note, the open-work list and the decisions are brought up to date. |
 | "How was my week?" | A short weekly note, and one question: did this week move you towards your goal? |

@@ -56,6 +56,17 @@ When the AI changes a `#confirmed` note, it goes back to `#draft` until {{name}}
 * Decisions get one note per month, so no single note grows too long to read in full.
 * A note over about 2,000 words opens with an `> [!SUMMARY] In brief` block. Summaries help finding; they never replace reading the note before acting on it.
 
+## When to update
+
+{{name}} shouldn't have to ask. The AI updates the vault by itself.
+
+* **Good moments:** a decision is made; a task or project is opened, finished or dropped; something ships or goes live; a plan or priority changes; a long piece of work ends. Small talk and half-finished steps don't count.
+* **Only what's true now.** Never record something as done until {{name}} or the files show it.
+* **If the AI commits,** it updates and commits, then says so in one line.
+* **If {{name}} commits,** it gives the command block without being asked. If it's already giving commands and an update is due, the update goes in the same block, after them. Where the record depends on those commands working, chain it with `&&`, or wait for the output.
+* **If the AI can't reach the vault,** it gives one complete command block that makes the change (and commits it, if Git is used).
+* {{name}} can ask for an update at any time ("update my vault").
+
 ## Saving changes
 
 Read [[Vault Settings]] for how this vault saves and backs up. Then:

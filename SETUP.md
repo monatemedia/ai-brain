@@ -39,6 +39,8 @@ Ask these in order, one at a time. Keep a note of each answer; they fill the pla
 	* "**The AI saves for me**": you commit at the end of each update. Offer this only if you can run Git in their vault folder; if you can't (step 1), say so and recommend the other option.
 	* "**I run a command**": you end each update with a command block they paste into their terminal, so they can look at the changes first. If they forget, those changes aren't saved in the history yet.
 	→ `{{who_commits}}`
+
+	Once they've answered, say which they'll get. If you save: "I'll update and save your vault regularly, whenever it makes sense. You can ask or check with me at any time, or trigger an update yourself by saying 'update my vault'." If they run the command: "I'll give you the command whenever an update makes sense, without you asking. You can ask for one at any time."
 6. **Backups.** "Where should your vault be backed up?" Offer:
 	* **A private GitHub repository** (needs Git and a GitHub account). Changes are pushed there. It must be **private**: these are personal notes.
 	* **A cloud folder**: OneDrive, Google Drive, Dropbox or iCloud Drive. A small script copies the vault there every night (with Git: one file holding the whole history; without Git: a dated zip).
@@ -114,5 +116,6 @@ Tell the person, briefly:
 * Three things to try: "start my day", "I'm done for the day", "how was my week".
 * If they're a developer: "When you start a new project, tell me, and I'll offer to set it up with ICM."
 * That they can change any setting later just by asking.
+* That you'll update the vault regularly where it makes sense (by saving it yourself, or by giving them the command, as they chose), and that they can ask or check at any time, or say "update my vault".
 
 If the person runs their own commits, end with the command block for the first commit.

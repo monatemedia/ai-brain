@@ -6,7 +6,8 @@
 
 1. Read `00 Start Here.md`: why this vault exists, and which notes go with which job.
 2. Read `Vault Settings.md`: whether Git is used, who commits, how backups run, and whether {{name}} is a developer.
-3. Before changing anything, read `Working Rules.md`. It says how to behave here, how to add a note, and how changes are saved.
+3. Update the vault at good moments without being asked ("When to update" in `Working Rules.md`).
+4. Before changing anything, read `Working Rules.md`. It says how to behave here, how to add a note, and how changes are saved.
 
 ## Where to go
 
