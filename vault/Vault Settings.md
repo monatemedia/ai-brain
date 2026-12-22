@@ -25,6 +25,10 @@ The choices {{name}} made when this vault was set up. Every agent reads this bef
 * Backup: {{backup_method}}
 * Details: {{backup_details}}
 
+## Attribution
+
+* {{attribution}}
+
 ## Projects
 
 * {{name}} is a developer: {{is_developer}}

@@ -134,6 +134,7 @@ The problems that make AI unreliable (what it reads, when, and what it forgets) 
    * whether it should save (commit) changes itself, or give you the command to run;
    * **where to back up: a private GitHub repository, a cloud folder (OneDrive, Google Drive, Dropbox, iCloud), both, or none for now**;
    * **whether you build software**, so it can offer an ICM workspace for each new project;
+   * whether it may attribute work to itself, or never should;
    * what you're working on, and, if you like, where you're heading.
 4. Check the plan it shows you, and say yes.
 

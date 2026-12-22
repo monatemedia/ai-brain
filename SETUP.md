@@ -53,6 +53,7 @@ Ask these in order, one at a time. Keep a note of each answer; they fill the pla
 9. **Open work.** "Any tasks on your plate right now that you don't want to lose track of? For example 'send the quote to Thabo' or 'renew the domain'. Say which project each belongs to, or 'nothing for now'." If they name a new project instead of a task, add it to the projects and ask once more for tasks. → `{{open_work}}`
 10. **North Star** (optional). "In a sentence or two: where are you heading, and why? You can skip this and write it later." Write down **their words exactly**. → `{{north_star}}`, or leave the line for later.
 11. **Finding the vault from anywhere.** "Should I add one line to your AI's global settings, so it reads your vault in every project, not only in this folder?" Name the exact file you'd change for the agent you are (see step 5.6). → `{{global_pointers}}`
+12. **Attribution.** "May I attribute work to myself, for example with a line in a commit message or a note naming the AI that did it? Or should I never attribute work to myself?" Wait for a clear answer; until you have one, don't attribute anything to yourself. → `{{attribution}}`: "The AI may attribute work to itself" or "Never: the AI does not attribute work to itself".
 
 ## 3. Read the answers back
 
@@ -70,11 +71,11 @@ Ask: "Shall I go ahead?" Do nothing until they say yes.
 
 ## 5. Build it
 
-1. **Copy** the `vault/` folder of this repository to `{{vault_path}}`. If the folder already exists and isn't empty, stop and ask: never overwrite a person's files.
+1. **Copy** what is inside this repository's `vault/` folder, hidden files included, into `{{vault_path}}`, so that `AGENTS.md` sits directly in it (not in `{{vault_path}}/vault/`). If the folder already exists and isn't empty, stop and ask: never overwrite a person's files.
 2. **Fill the placeholders** in every copied note: `{{name}}`, `{{vault_path}}`, `{{today}}` (the real date and time, `YYYY-MM-DD HH:MM`), and the answers from step 2. Write settings as plain words ("Yes", "No", "Edward runs the command", "Private GitHub repository `edward/vault`"). No `{{…}}` may remain afterwards: search for `{{` to check.
 3. **Projects:** for each project, make `Projects/<Project Name>.md` from `Reference/Note Template.md` (what it is, in the person's words), and add its line to `Projects/Projects.md`. Put open work under "Open" in `Now.md`, grouped by project, as tick boxes.
 4. **Today:** make today's daily note from `Daily Notes/Daily Note Template.md` and list it in `Daily Notes/Daily Notes.md`. Under Session Log: "Vault set up with AI Brain."
-5. **Decisions:** make this month's note in `Decisions/` and record the setup choices (Git, backups, developer) under today's date. Add its line to `Decisions/Decisions.md`.
+5. **Decisions:** make this month's note in `Decisions/` and record the setup choices (Git, backups, developer, attribution) under today's date. Add its line to `Decisions/Decisions.md`.
 6. **Global pointer** (only if they said yes in question 11). Add one line to the agent's global instructions file, creating it if needed:
 	* Claude Code: `~/.claude/CLAUDE.md`
 	* Codex: `~/.codex/AGENTS.md`
