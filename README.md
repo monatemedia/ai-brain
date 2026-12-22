@@ -76,10 +76,13 @@ What you get:
 * **Pick up where you left off, with any AI.** Claude, Codex, Gemini or Cursor: one front door, so a new agent knows what the last one did. No more re-explaining.
 * **Decisions stay decided.** Every decision is written down with its reason. If you ask for something that goes against one, the AI says so before acting.
 * **Your words stay yours.** Your goals are only ever written in your words. The AI marks its own suggestions as suggestions, and every note shows whether you've checked it.
-* **Nothing is ever lost.** With Git, every change to your notes is saved and can be undone. A nightly backup copies the whole history to a private GitHub repository or your OneDrive, Google Drive, Dropbox or iCloud.
+* **Your history is kept.** With Git, every change to your notes is saved and can be undone. A nightly backup copies the whole history to a private GitHub repository or your OneDrive, Google Drive, Dropbox or iCloud.
 * **Your day, handled.** Say "start my day" for your task list with yesterday's leftovers carried forward. Say "I'm done for the day" and everything is brought up to date. Once a week, a look back.
 * **Projects any AI can run** (for developers). Start a new software project and the AI offers to set it up as an [ICM](https://github.com/RinDig/icm-architect) workspace: numbered steps, a check at the end of each, and a folder layout a fresh agent can follow without help.
 * **Plain text, yours forever.** Markdown files in a folder you own. Read them in [Obsidian](https://obsidian.md) or any editor. No account, no subscription, no lock-in.
+
+> [!WARNING]
+> Your AI knows only what was written down. Git history holds only committed changes, and a nightly backup is only as recent as its last successful run.
 
 #### Why plain folders, not more agents
 
@@ -136,12 +139,18 @@ The problems that make AI unreliable (what it reads, when, and what it forgets) 
 
 Prefer to do it by hand? Clone the repository, copy the `vault/` folder to where you want your vault, and ask your AI to "finish setting up this vault with SETUP.md".
 
+> [!CAUTION]
+> Your vault is stored on your computer, but what your AI reads is sent to that AI's provider, under its privacy terms.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 
 <!-- USAGE EXAMPLES -->
 ## Usage
+
+> [!IMPORTANT]
+> Your AI is told to update your vault by itself when something worth keeping happens. It works only during a conversation, and it can miss things. Say "update my vault" at any time.
 
 Talk to your AI as usual. These phrases start the jobs that come with every vault:
 
