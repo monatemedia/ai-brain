@@ -5,6 +5,8 @@
 # Set the two paths below first. Then:
 #   bash backup-vault.sh              back up now
 #   bash backup-vault.sh --install    run it every night at 22:15 (adds a crontab line)
+#   For a second vault, use a second copy of this script with its own two paths:
+#   each copy gets its own crontab line.
 #   bash backup-vault.sh --test       restore the newest backup into a temporary folder,
 #                                     count its notes, then remove it
 #

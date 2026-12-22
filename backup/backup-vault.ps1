@@ -8,7 +8,9 @@
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File <path>\backup-vault.ps1 -TestRestore
 
   backup-vault.ps1                Back up now.
-  backup-vault.ps1 -Install       Run it every night at 22:15 (Windows Task Scheduler).
+  backup-vault.ps1 -Install       Run it every night at 22:15 (Windows Task Scheduler), as the task
+                                  "AI Brain vault backup (<vault folder name>)".
+  For a second vault, use a second copy of this script with its own two paths.
   backup-vault.ps1 -TestRestore   Restore the newest backup into a throwaway folder,
                                   count its notes, then remove it.
 
@@ -37,7 +39,8 @@ $Monthly = Join-Path $BackupFolder 'monthly'
 $LogFile = Join-Path $BackupFolder 'backup-log.txt'
 $KeepDaily = 14
 $KeepMonthly = 12
-$TaskName = 'AI Brain vault backup'
+# One scheduled task per vault, so backing up a second vault never replaces the first one's task.
+$TaskName = "AI Brain vault backup ($(Split-Path $VaultPath -Leaf))"
 
 $Git = (Get-Command git.exe -ErrorAction SilentlyContinue).Source
 $UseGit = $Git -and (Test-Path (Join-Path $VaultPath '.git'))
@@ -97,7 +100,8 @@ if ($UseGit) {
     $note = ''
 }
 
-$size = '{0:N1} MB' -f ((Get-Item $file).Length / 1MB)
+$bytes = (Get-Item $file).Length
+$size = if ($bytes -lt 1MB) { '{0:N0} KB' -f [math]::Ceiling($bytes / 1KB) } else { '{0:N1} MB' -f ($bytes / 1MB) }
 Write-Log "OK vault-$today.$Ext ($size$note)"
 
 # The first backup of each month is kept for a year.
