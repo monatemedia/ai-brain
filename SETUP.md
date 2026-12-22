@@ -20,6 +20,7 @@ Without asking, find out:
 * Whether you can read and write files and run commands here.
 * Whether Git is installed: run `git --version`.
 * Whether Obsidian appears to be installed (only a hint; you'll ask anyway).
+* **Whether your commands run on the person's own computer.** Some agents run in a separate environment (a cloud workspace or a Linux sandbox) that can reach the person's files but not their installed programs. If so, you can't see whether Git is installed there, and you can't run Git or schedule tasks in their vault: say so plainly, ask them to run `git --version` and paste the result when you reach the Git question, and plan to give them commands for any step you can't do yourself.
 
 Then greet the person in two or three sentences: what AI Brain is (a folder of plain notes that becomes the shared memory of every AI they use), that setup takes about ten minutes of questions, and that nothing changes until they approve the plan.
 
@@ -34,15 +35,20 @@ Ask these in order, one at a time. Keep a note of each answer; they fill the pla
 	* If Git is installed: "Git keeps a history of every change to your notes, so nothing is ever lost and any change can be undone. Would you like to use it?"
 	* If it isn't: explain the same in one line, give the installer link (https://git-scm.com/downloads) and ask whether they'd like to install it first, or carry on without it. They can add it later.
 	→ `{{uses_git}}`
-5. **Who saves changes** (only if using Git). "When I change your notes, should I save (commit) the changes myself, or end each update with a command you run yourself? Running it yourself lets you look at the changes first." → `{{who_commits}}`
+5. **Who saves changes** (only if using Git). First explain in two lines what a commit is: a saved snapshot of the vault, with a short message saying what changed; any snapshot can be looked at again or restored, and nothing is saved until a commit is made. Then ask, with the two options worded from the person's side:
+	* "**The AI saves for me**": you commit at the end of each update. Offer this only if you can run Git in their vault folder; if you can't (step 1), say so and recommend the other option.
+	* "**I run a command**": you end each update with a command block they paste into their terminal, so they can look at the changes first. If they forget, those changes aren't saved in the history yet.
+	→ `{{who_commits}}`
 6. **Backups.** "Where should your vault be backed up?" Offer:
 	* **A private GitHub repository** (needs Git and a GitHub account). Changes are pushed there. It must be **private**: these are personal notes.
 	* **A cloud folder**: OneDrive, Google Drive, Dropbox or iCloud Drive. A small script copies the vault there every night (with Git: one file holding the whole history; without Git: a dated zip).
 	* **Both**, or **none for now**.
 	→ `{{backup_method}}`, and the details (repository name, or the cloud folder's path) → `{{backup_details}}`
+
+	For a cloud folder, ask where the person's cloud folder is if you can't see it (it differs by computer and by app), then suggest a folder of its own inside it: `ai-brain-backups` (e.g. `C:\Users\<you>\OneDrive\ai-brain-backups`). Backups always go in their own folder, never loose in the cloud folder's root, because the script creates `daily/`, `monthly/` and a log file. You only write the script's path setting; you never open or change anything else in the person's cloud folder.
 7. **Developer.** "Do you build software? If you do, whenever you start a new project I can offer to set it up as an ICM workspace: a folder layout that lets any AI agent pick the project up from the files alone." → `{{is_developer}}`; `{{offer_icm}}` is yes only if they're a developer and want the offer.
 8. **Projects.** "What are you working on at the moment? Just names and a few words each; three to five is plenty." → `{{projects}}` (one note each in step 5).
-9. **Open work.** "Anything on your plate right now that you don't want to lose track of?" → `{{open_work}}`
+9. **Open work.** "Any tasks on your plate right now that you don't want to lose track of? For example 'send the quote to Thabo' or 'renew the domain'. Say which project each belongs to, or 'nothing for now'." If they name a new project instead of a task, add it to the projects and ask once more for tasks. → `{{open_work}}`
 10. **North Star** (optional). "In a sentence or two: where are you heading, and why? You can skip this and write it later." Write down **their words exactly**. → `{{north_star}}`, or leave the line for later.
 11. **Finding the vault from anywhere.** "Should I add one line to your AI's global settings, so it reads your vault in every project, not only in this folder?" Name the exact file you'd change for the agent you are (see step 5.6). → `{{global_pointers}}`
 
@@ -74,6 +80,15 @@ Ask: "Shall I go ahead?" Do nothing until they say yes.
 	* Other agents: their global or user rules file; if you don't know it, say so and skip.
 
 	The line: `My vault is at {{vault_path}}. When I talk about goals, plans, my day or my projects, read its AGENTS.md first.`
+
+	If you can't reach that file (for example, you run outside the person's computer), give them a command that adds the line, e.g. for Claude Code in Git Bash, macOS or Linux:
+
+	```bash
+	mkdir -p ~/.claude
+	echo 'My vault is at <vault path>. When I talk about goals, plans, my day or my projects, read its AGENTS.md first.' >> ~/.claude/CLAUDE.md
+	```
+
+	Tell them the pointer works for that agent on their computer, not for chats in a web or desktop app that can't read their files.
 7. **Git** (if used). In the vault folder: `git init -b main`, then the first commit: "Set up vault with AI Brain". If the person commits themselves, give them the command block instead (see "Saving changes" in `Working Rules.md`).
 8. **Backups:**
 	* **GitHub:** the person creates an **empty private** repository on GitHub themselves and gives you its address. Then `git remote add origin <address>` and `git push -u origin main` (or give them those commands). Before pushing, check on GitHub that the repository shows as Private. Add to `Working Rules.md` under "Saving changes": after each commit, push to `origin` (or include `git push` in the command block).
